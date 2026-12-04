@@ -37,3 +37,7 @@ test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" || { echo "deploy-
 test -z "$(git status --porcelain --untracked-files=all --ignored=matching -- site)" || { echo "deploy-site: site/ has local changes" >&2; exit 1; }
 npx --yes wrangler@4 pages deploy site --project-name=tweakeazy --branch=main
 '''
+
+[[stages]]
+name = "fleet-guard"
+cmd = '[ -f "$HOME/.agents/checks/fleet-agent-guard.py" ] && python3 "$HOME/.agents/checks/fleet-agent-guard.py" --repo . || true'

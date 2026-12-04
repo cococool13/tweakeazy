@@ -5,9 +5,6 @@ PowerShell + batch toolkit for Windows 11 gaming PCs (manifest-tracked, reversib
 ## Runtime constraint
 - Developed on macOS, runs on Windows 11 only. Never claim runtime verification from macOS; mark changes "code-complete, runtime-pending" until `MANUAL-TEST-CHECKLIST.md` passes.
 
-## Load on demand
-- `GUIDE.md` (architecture/phases), `KNOWN-ISSUES.md` (open work + gaps), `CHANGELOG.md`, `MANUAL-TEST-CHECKLIST.md`, `BIOS-CHECKLIST.md`.
-
 ## Core invariants
 1. **Risk tiers:** Every tweak declares `Safe`, `Advanced`, or `Security Trade-off` (exact spelling; never `Security-tradeoff`) and tags its `Run-Step`/`Phase` block in `APPLY-EVERYTHING.ps1`.
 2. **Tracked writes:** All registry/service mutations use `lib/toolkit-state.ps1` helpers (`Set-ToolkitRegistryValue`, `Set-ToolkitServiceStartMode`, or `Set-Tracked*` wrappers) — raw `Set-ItemProperty` / `sc.exe config` bypasses revert.
