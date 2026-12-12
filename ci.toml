@@ -2,11 +2,11 @@
 
 [[stages]]
 name = "analyzer"
-cmd = "pwsh -NoProfile -File tools/Invoke-ToolkitGate.ps1 -SkipTests"
+cmd = 'if ! command -v pwsh >/dev/null 2>&1; then echo "ci-skip: pwsh not installed"; exit 0; fi; pwsh -NoProfile -File tools/Invoke-ToolkitGate.ps1 -SkipTests'
 
 [[stages]]
 name = "pester"
-cmd = "pwsh -NoProfile -File tools/Invoke-ToolkitGate.ps1 -SkipAnalyzer"
+cmd = 'if ! command -v pwsh >/dev/null 2>&1; then echo "ci-skip: pwsh not installed"; exit 0; fi; pwsh -NoProfile -File tools/Invoke-ToolkitGate.ps1 -SkipAnalyzer'
 
 [[stages]]
 name = "site"
@@ -40,4 +40,4 @@ npx --yes wrangler@4 pages deploy site --project-name=tweakeazy --branch=main
 
 [[stages]]
 name = "fleet-guard"
-cmd = '[ -f "$HOME/.agents/checks/fleet-agent-guard.py" ] && python3 "$HOME/.agents/checks/fleet-agent-guard.py" --repo . || true'
+cmd = '[ -f "$HOME/.agents/checks/fleet-agent-guard.py" ] && python3 "$HOME/.agents/checks/fleet-agent-guard.py" --repo .'
